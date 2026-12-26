@@ -585,7 +585,7 @@
 const WORKS = [
   { src: 'painting_13b.jpg', title: 'Untitled', meta: '2026  /  Acrylic on paper mounted on wood panel  /  1456 × 1030 mm' },
   { src: 'painting_13.jpg', title: 'Untitled', meta: '2026  /  Acrylic on paper mounted on wood panel  /  1456 × 1030 mm' },
-  { src: 'painting_12b.jpg', title: 'Untitled', meta: '2026  /  Acrylic on paper mounted on wood panel  /  728 × 2060 mm' },
+  { src: 'painting_12b.jpg', title: 'Untitled', meta: '2026  /  Acrylic on paper mounted on wood panel  /  728 × 2060 mm', noCaption: true },
   { src: 'painting_12.jpg', title: 'Untitled', meta: '2026  /  Acrylic on paper mounted on wood panel  /  728 × 2060 mm', horiz: true },
   { src: 'painting_11.jpg', title: 'Untitled', meta: '2026  /  Acrylic on paper mounted on wood panel  /  364 × 515 mm' },
   { src: 'painting_10.jpg', title: 'Untitled', meta: '2026  /  Acrylic on paper mounted on wood panel  /  364 × 515 mm' },
@@ -647,12 +647,14 @@ function renderWorks() {
         'background:#ebebeb;aspect-ratio:4/3;width:100%;max-width:900px;display:block;'));
     }
 
-    const cap = document.createElement('div');
-    cap.className = 'work-caption';
-    cap.innerHTML =
-      `<p class="work-title-text">${displayTitle}</p>` +
-      `<p class="work-meta-text">${w.meta}</p>`;
-    item.appendChild(cap);
+    if (!w.noCaption) {
+      const cap = document.createElement('div');
+      cap.className = 'work-caption';
+      cap.innerHTML =
+        `<p class="work-title-text">${displayTitle}</p>` +
+        `<p class="work-meta-text">${w.meta}</p>`;
+      item.appendChild(cap);
+    }
     list.appendChild(item);
   });
 }
